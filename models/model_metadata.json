@@ -1,0 +1,2443 @@
+{
+  "dataset_summary": {
+    "total_rows": 1470,
+    "total_raw_columns": 35,
+    "active_features": 30,
+    "engineered_features_count": 9,
+    "dropped_columns": [
+      "EmployeeCount",
+      "StandardHours",
+      "Over18",
+      "EmployeeNumber"
+    ],
+    "attrition_yes": 237,
+    "attrition_no": 1233,
+    "attrition_rate_pct": 16.12,
+    "train_rows": 1176,
+    "test_rows": 294
+  },
+  "best_model": "Logistic Regression (baseline)",
+  "final_model_reason": "Model final terpilih: Logistic Regression (baseline) (Threshold Optimal F2 = 0.5738). Dipilih berdasarkan aturan CV Orang 3: (1) Membuang model OVERFIT (Decision Tree, Gap AUC = 0.1714), (2) Dari kandidat tersisa, AUC validasi Logistic Regression (baseline) (0.8434) setara dengan Gradient Boosting (0.8471) dalam selisih <= 0.01, dan (3) Logistic Regression (baseline) memiliki Recall validasi jauh lebih tinggi (73.68% vs 39.47%).",
+  "optimal_thresholds": {
+    "Logistic Regression (baseline)": 0.5738,
+    "Naive Bayes": 0.3274,
+    "Decision Tree": 0.4972,
+    "Gradient Boosting": 0.176
+  },
+  "best_params": {
+    "Logistic Regression (baseline)": {
+      "C": 1
+    },
+    "Naive Bayes": {
+      "var_smoothing": 0.1
+    },
+    "Decision Tree": {
+      "ccp_alpha": 0.0047,
+      "criterion": "entropy",
+      "max_depth": 8,
+      "min_samples_leaf": 7,
+      "min_samples_split": 38
+    },
+    "Gradient Boosting": {
+      "learning_rate": 0.0893,
+      "max_depth": 1,
+      "max_features": "sqrt",
+      "min_samples_leaf": 21,
+      "n_estimators": 283,
+      "subsample": 0.735
+    }
+  },
+  "cv_results": [
+    {
+      "Model": "Logistic Regression (baseline)",
+      "AUC train": 0.8985,
+      "AUC val": 0.8434,
+      "AUC val std": 0.0253,
+      "Gap AUC (train-val)": 0.055,
+      "Recall val": 0.7368,
+      "Precision val": 0.4061,
+      "F1 val": 0.5217,
+      "Status": "agak overfit"
+    },
+    {
+      "Model": "Naive Bayes",
+      "AUC train": 0.8128,
+      "AUC val": 0.7996,
+      "AUC val std": 0.0424,
+      "Gap AUC (train-val)": 0.0132,
+      "Recall val": 0.6684,
+      "Precision val": 0.4184,
+      "F1 val": 0.5086,
+      "Status": "wajar"
+    },
+    {
+      "Model": "Decision Tree",
+      "AUC train": 0.9143,
+      "AUC val": 0.743,
+      "AUC val std": 0.0484,
+      "Gap AUC (train-val)": 0.1714,
+      "Recall val": 0.6684,
+      "Precision val": 0.3265,
+      "F1 val": 0.4368,
+      "Status": "OVERFIT"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "AUC train": 0.9085,
+      "AUC val": 0.8471,
+      "AUC val std": 0.023,
+      "Gap AUC (train-val)": 0.0614,
+      "Recall val": 0.3947,
+      "Precision val": 0.8281,
+      "F1 val": 0.5239,
+      "Status": "agak overfit"
+    }
+  ],
+  "feature_columns": [
+    "Age",
+    "BusinessTravel",
+    "DailyRate",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EducationField",
+    "EnvironmentSatisfaction",
+    "Gender",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobRole",
+    "JobSatisfaction",
+    "MaritalStatus",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "OverTime",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ],
+  "primary_ui_features": [
+    "OverTime",
+    "MonthlyIncome",
+    "Age",
+    "JobRole",
+    "Department",
+    "DistanceFromHome",
+    "JobSatisfaction",
+    "EnvironmentSatisfaction",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsSinceLastPromotion",
+    "NumCompaniesWorked",
+    "MaritalStatus",
+    "StockOptionLevel"
+  ],
+  "secondary_ui_features": [
+    "BusinessTravel",
+    "DailyRate",
+    "Education",
+    "EducationField",
+    "Gender",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "MonthlyRate",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "YearsInCurrentRole",
+    "YearsWithCurrManager"
+  ],
+  "numeric_features": [
+    "Age",
+    "DailyRate",
+    "DistanceFromHome",
+    "Education",
+    "EnvironmentSatisfaction",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobSatisfaction",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ],
+  "categorical_features": [
+    "BusinessTravel",
+    "Department",
+    "EducationField",
+    "Gender",
+    "JobRole",
+    "MaritalStatus",
+    "OverTime"
+  ],
+  "engineered_features": [
+    {
+      "feature": "TenureRatio",
+      "formula": "YearsAtCompany / (TotalWorkingYears + 1)",
+      "mean_stay": 0.597,
+      "mean_resign": 0.52
+    },
+    {
+      "feature": "RoleTenureRatio",
+      "formula": "YearsInCurrentRole / (YearsAtCompany + 1)",
+      "mean_stay": 0.502,
+      "mean_resign": 0.379
+    },
+    {
+      "feature": "PromotionGap",
+      "formula": "YearsSinceLastPromotion / (YearsAtCompany + 1)",
+      "mean_stay": 0.235,
+      "mean_resign": 0.237
+    },
+    {
+      "feature": "AvgYearsPerCompany",
+      "formula": "TotalWorkingYears / (NumCompaniesWorked + 1)",
+      "mean_stay": 4.535,
+      "mean_resign": 2.54
+    },
+    {
+      "feature": "IncomePerLevel",
+      "formula": "MonthlyIncome / JobLevel",
+      "mean_stay": 3022.669,
+      "mean_resign": 2753.559
+    },
+    {
+      "feature": "LogIncome",
+      "formula": "log(1 + MonthlyIncome)",
+      "mean_stay": 8.623,
+      "mean_resign": 8.258
+    },
+    {
+      "feature": "SatisfactionMean",
+      "formula": "Rata-rata 5 skor kepuasan & keterlibatan",
+      "mean_stay": 2.772,
+      "mean_resign": 2.538
+    },
+    {
+      "feature": "OT_Level1",
+      "formula": "1 jika OverTime=Yes dan JobLevel=1",
+      "mean_stay": 0.057,
+      "mean_resign": 0.316
+    },
+    {
+      "feature": "OT_Single",
+      "formula": "1 jika OverTime=Yes dan MaritalStatus=Single",
+      "mean_stay": 0.054,
+      "mean_resign": 0.258
+    }
+  ],
+  "defaults": {
+    "Age": 36,
+    "BusinessTravel": "Travel_Rarely",
+    "DailyRate": 802,
+    "Department": "Research & Development",
+    "DistanceFromHome": 7,
+    "Education": 3,
+    "EducationField": "Life Sciences",
+    "EnvironmentSatisfaction": 3,
+    "Gender": "Male",
+    "HourlyRate": 66,
+    "JobInvolvement": 3,
+    "JobLevel": 2,
+    "JobRole": "Sales Executive",
+    "JobSatisfaction": 3,
+    "MaritalStatus": "Married",
+    "MonthlyIncome": 4919,
+    "MonthlyRate": 14236,
+    "NumCompaniesWorked": 2,
+    "OverTime": "No",
+    "PercentSalaryHike": 14,
+    "PerformanceRating": 3,
+    "RelationshipSatisfaction": 3,
+    "StockOptionLevel": 1,
+    "TotalWorkingYears": 10,
+    "TrainingTimesLastYear": 3,
+    "WorkLifeBalance": 3,
+    "YearsAtCompany": 5,
+    "YearsInCurrentRole": 3,
+    "YearsSinceLastPromotion": 1,
+    "YearsWithCurrManager": 3
+  },
+  "feature_schema": {
+    "Age": {
+      "type": "numeric",
+      "min": 18,
+      "max": 60,
+      "median": 36,
+      "mean": 36.92,
+      "label_id": "Usia Karyawan (Tahun)"
+    },
+    "BusinessTravel": {
+      "type": "categorical",
+      "options": [
+        "Non-Travel",
+        "Travel_Frequently",
+        "Travel_Rarely"
+      ],
+      "default": "Travel_Rarely",
+      "label_id": "Frekuensi Perjalanan Dinas"
+    },
+    "DailyRate": {
+      "type": "numeric",
+      "min": 102,
+      "max": 1499,
+      "median": 802,
+      "mean": 802.49,
+      "label_id": "Tarif Harian (USD)"
+    },
+    "Department": {
+      "type": "categorical",
+      "options": [
+        "Human Resources",
+        "Research & Development",
+        "Sales"
+      ],
+      "default": "Research & Development",
+      "label_id": "Departemen"
+    },
+    "DistanceFromHome": {
+      "type": "numeric",
+      "min": 1,
+      "max": 29,
+      "median": 7,
+      "mean": 9.19,
+      "label_id": "Jarak Rumah ke Kantor (km/mil)"
+    },
+    "Education": {
+      "type": "numeric",
+      "min": 1,
+      "max": 5,
+      "median": 3,
+      "mean": 2.91,
+      "label_id": "Tingkat Pendidikan (1=SMA s.d. 5=Doktor)"
+    },
+    "EducationField": {
+      "type": "categorical",
+      "options": [
+        "Human Resources",
+        "Life Sciences",
+        "Marketing",
+        "Medical",
+        "Other",
+        "Technical Degree"
+      ],
+      "default": "Life Sciences",
+      "label_id": "Bidang Pendidikan"
+    },
+    "EnvironmentSatisfaction": {
+      "type": "numeric",
+      "min": 1,
+      "max": 4,
+      "median": 3,
+      "mean": 2.72,
+      "label_id": "Kepuasan Lingkungan Kerja (1-4)"
+    },
+    "Gender": {
+      "type": "categorical",
+      "options": [
+        "Female",
+        "Male"
+      ],
+      "default": "Male",
+      "label_id": "Jenis Kelamin"
+    },
+    "HourlyRate": {
+      "type": "numeric",
+      "min": 30,
+      "max": 100,
+      "median": 66,
+      "mean": 65.89,
+      "label_id": "Tarif Per Jam (USD)"
+    },
+    "JobInvolvement": {
+      "type": "numeric",
+      "min": 1,
+      "max": 4,
+      "median": 3,
+      "mean": 2.73,
+      "label_id": "Keterlibatan Kerja (1-4)"
+    },
+    "JobLevel": {
+      "type": "numeric",
+      "min": 1,
+      "max": 5,
+      "median": 2,
+      "mean": 2.06,
+      "label_id": "Level Jabatan (1-5)"
+    },
+    "JobRole": {
+      "type": "categorical",
+      "options": [
+        "Healthcare Representative",
+        "Human Resources",
+        "Laboratory Technician",
+        "Manager",
+        "Manufacturing Director",
+        "Research Director",
+        "Research Scientist",
+        "Sales Executive",
+        "Sales Representative"
+      ],
+      "default": "Sales Executive",
+      "label_id": "Jabatan / Posisi"
+    },
+    "JobSatisfaction": {
+      "type": "numeric",
+      "min": 1,
+      "max": 4,
+      "median": 3,
+      "mean": 2.73,
+      "label_id": "Kepuasan Kerja (1-4)"
+    },
+    "MaritalStatus": {
+      "type": "categorical",
+      "options": [
+        "Divorced",
+        "Married",
+        "Single"
+      ],
+      "default": "Married",
+      "label_id": "Status Pernikahan"
+    },
+    "MonthlyIncome": {
+      "type": "numeric",
+      "min": 1009,
+      "max": 19999,
+      "median": 4919,
+      "mean": 6502.93,
+      "label_id": "Gaji Bulanan (USD)"
+    },
+    "MonthlyRate": {
+      "type": "numeric",
+      "min": 2094,
+      "max": 26999,
+      "median": 14236,
+      "mean": 14313.1,
+      "label_id": "Tarif Bulanan Internal (USD)"
+    },
+    "NumCompaniesWorked": {
+      "type": "numeric",
+      "min": 0,
+      "max": 9,
+      "median": 2,
+      "mean": 2.69,
+      "label_id": "Jumlah Perusahaan Sebelumnya"
+    },
+    "OverTime": {
+      "type": "categorical",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "default": "No",
+      "label_id": "Lembur (OverTime)"
+    },
+    "PercentSalaryHike": {
+      "type": "numeric",
+      "min": 11,
+      "max": 25,
+      "median": 14,
+      "mean": 15.21,
+      "label_id": "Persentase Kenaikan Gaji (%)"
+    },
+    "PerformanceRating": {
+      "type": "numeric",
+      "min": 3,
+      "max": 4,
+      "median": 3,
+      "mean": 3.15,
+      "label_id": "Penilaian Kinerja (3=Baik, 4=Istimewa)"
+    },
+    "RelationshipSatisfaction": {
+      "type": "numeric",
+      "min": 1,
+      "max": 4,
+      "median": 3,
+      "mean": 2.71,
+      "label_id": "Kepuasan Relasi Kerja (1-4)"
+    },
+    "StockOptionLevel": {
+      "type": "numeric",
+      "min": 0,
+      "max": 3,
+      "median": 1,
+      "mean": 0.79,
+      "label_id": "Level Opsi Saham (0-3)"
+    },
+    "TotalWorkingYears": {
+      "type": "numeric",
+      "min": 0,
+      "max": 40,
+      "median": 10,
+      "mean": 11.28,
+      "label_id": "Total Pengalaman Kerja (Tahun)"
+    },
+    "TrainingTimesLastYear": {
+      "type": "numeric",
+      "min": 0,
+      "max": 6,
+      "median": 3,
+      "mean": 2.8,
+      "label_id": "Frekuensi Pelatihan Tahun Lalu"
+    },
+    "WorkLifeBalance": {
+      "type": "numeric",
+      "min": 1,
+      "max": 4,
+      "median": 3,
+      "mean": 2.76,
+      "label_id": "Keseimbangan Kerja-Hidup (1-4)"
+    },
+    "YearsAtCompany": {
+      "type": "numeric",
+      "min": 0,
+      "max": 40,
+      "median": 5,
+      "mean": 7.01,
+      "label_id": "Masa Kerja di Perusahaan (Tahun)"
+    },
+    "YearsInCurrentRole": {
+      "type": "numeric",
+      "min": 0,
+      "max": 18,
+      "median": 3,
+      "mean": 4.23,
+      "label_id": "Lama di Posisi Saat Ini (Tahun)"
+    },
+    "YearsSinceLastPromotion": {
+      "type": "numeric",
+      "min": 0,
+      "max": 15,
+      "median": 1,
+      "mean": 2.19,
+      "label_id": "Tahun Sejak Promosi Terakhir"
+    },
+    "YearsWithCurrManager": {
+      "type": "numeric",
+      "min": 0,
+      "max": 17,
+      "median": 3,
+      "mean": 4.12,
+      "label_id": "Lama Bersama Manajer Saat Ini (Tahun)"
+    }
+  },
+  "presets": {
+    "high_risk": {
+      "name": "Risiko Tinggi (Sales Muda & Lembur)",
+      "data": {
+        "Age": 25,
+        "BusinessTravel": "Travel_Frequently",
+        "DailyRate": 802,
+        "Department": "Sales",
+        "DistanceFromHome": 22,
+        "Education": 3,
+        "EducationField": "Life Sciences",
+        "EnvironmentSatisfaction": 1,
+        "Gender": "Male",
+        "HourlyRate": 66,
+        "JobInvolvement": 2,
+        "JobLevel": 1,
+        "JobRole": "Sales Representative",
+        "JobSatisfaction": 1,
+        "MaritalStatus": "Single",
+        "MonthlyIncome": 2350,
+        "MonthlyRate": 14236,
+        "NumCompaniesWorked": 4,
+        "OverTime": "Yes",
+        "PercentSalaryHike": 14,
+        "PerformanceRating": 3,
+        "RelationshipSatisfaction": 3,
+        "StockOptionLevel": 0,
+        "TotalWorkingYears": 2,
+        "TrainingTimesLastYear": 3,
+        "WorkLifeBalance": 1,
+        "YearsAtCompany": 1,
+        "YearsInCurrentRole": 0,
+        "YearsSinceLastPromotion": 1,
+        "YearsWithCurrManager": 0
+      },
+      "expected_prob": 0.9999
+    },
+    "medium_risk": {
+      "name": "Waspada (Teknisi Lembur & Gaji Sedang)",
+      "data": {
+        "Age": 33,
+        "BusinessTravel": "Travel_Rarely",
+        "DailyRate": 802,
+        "Department": "Research & Development",
+        "DistanceFromHome": 12,
+        "Education": 3,
+        "EducationField": "Life Sciences",
+        "EnvironmentSatisfaction": 2,
+        "Gender": "Male",
+        "HourlyRate": 66,
+        "JobInvolvement": 3,
+        "JobLevel": 2,
+        "JobRole": "Laboratory Technician",
+        "JobSatisfaction": 2,
+        "MaritalStatus": "Married",
+        "MonthlyIncome": 5400,
+        "MonthlyRate": 14236,
+        "NumCompaniesWorked": 2,
+        "OverTime": "Yes",
+        "PercentSalaryHike": 14,
+        "PerformanceRating": 3,
+        "RelationshipSatisfaction": 3,
+        "StockOptionLevel": 1,
+        "TotalWorkingYears": 7,
+        "TrainingTimesLastYear": 3,
+        "WorkLifeBalance": 2,
+        "YearsAtCompany": 4,
+        "YearsInCurrentRole": 3,
+        "YearsSinceLastPromotion": 2,
+        "YearsWithCurrManager": 3
+      },
+      "expected_prob": 0.5923
+    },
+    "low_risk": {
+      "name": "Stabil / Aman (Senior & Puas)",
+      "data": {
+        "Age": 42,
+        "BusinessTravel": "Travel_Rarely",
+        "DailyRate": 802,
+        "Department": "Research & Development",
+        "DistanceFromHome": 4,
+        "Education": 3,
+        "EducationField": "Life Sciences",
+        "EnvironmentSatisfaction": 4,
+        "Gender": "Male",
+        "HourlyRate": 66,
+        "JobInvolvement": 3,
+        "JobLevel": 3,
+        "JobRole": "Manufacturing Director",
+        "JobSatisfaction": 4,
+        "MaritalStatus": "Married",
+        "MonthlyIncome": 10500,
+        "MonthlyRate": 14236,
+        "NumCompaniesWorked": 1,
+        "OverTime": "No",
+        "PercentSalaryHike": 14,
+        "PerformanceRating": 3,
+        "RelationshipSatisfaction": 3,
+        "StockOptionLevel": 2,
+        "TotalWorkingYears": 16,
+        "TrainingTimesLastYear": 3,
+        "WorkLifeBalance": 3,
+        "YearsAtCompany": 10,
+        "YearsInCurrentRole": 6,
+        "YearsSinceLastPromotion": 1,
+        "YearsWithCurrManager": 7
+      },
+      "expected_prob": 0.0079
+    }
+  },
+  "model_comparison": {
+    "Logistic Regression (baseline)": {
+      "roc_auc": 0.8134,
+      "f2_threshold": 0.5738,
+      "at_f2": {
+        "threshold": 0.5738,
+        "accuracy": 0.7993,
+        "recall": 0.6383,
+        "precision": 0.4167,
+        "f1": 0.5042,
+        "confusion_matrix": {
+          "tn": 205,
+          "fp": 42,
+          "fn": 17,
+          "tp": 30
+        }
+      },
+      "at_050": {
+        "threshold": 0.5,
+        "accuracy": 0.7687,
+        "recall": 0.6809,
+        "precision": 0.3765,
+        "f1": 0.4848,
+        "confusion_matrix": {
+          "tn": 194,
+          "fp": 53,
+          "fn": 15,
+          "tp": 32
+        }
+      },
+      "at_040": {
+        "threshold": 0.4,
+        "accuracy": 0.6973,
+        "recall": 0.7447,
+        "precision": 0.3125,
+        "f1": 0.4403,
+        "confusion_matrix": {
+          "tn": 170,
+          "fp": 77,
+          "fn": 12,
+          "tp": 35
+        }
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.004,
+          0.004,
+          0.0081,
+          0.0081,
+          0.0202,
+          0.0202,
+          0.0243,
+          0.0243,
+          0.0283,
+          0.0283,
+          0.0445,
+          0.0445,
+          0.0607,
+          0.0607,
+          0.0688,
+          0.0688,
+          0.0769,
+          0.085,
+          0.085,
+          0.0931,
+          0.0931,
+          0.1174,
+          0.1174,
+          0.1255,
+          0.1255,
+          0.1579,
+          0.1579,
+          0.1781,
+          0.1781,
+          0.2065,
+          0.2065,
+          0.2429,
+          0.2429,
+          0.2551,
+          0.2551,
+          0.3077,
+          0.3077,
+          0.3158,
+          0.3198,
+          0.3198,
+          0.3603,
+          0.3603,
+          0.3765,
+          0.3765,
+          0.3887,
+          0.3887,
+          0.4291,
+          0.4291,
+          0.5263,
+          0.5263,
+          0.5385,
+          0.5385,
+          0.7368,
+          0.7368,
+          0.9555,
+          0.9555,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0213,
+          0.1064,
+          0.1064,
+          0.2128,
+          0.2128,
+          0.234,
+          0.234,
+          0.2553,
+          0.2553,
+          0.3617,
+          0.3617,
+          0.383,
+          0.383,
+          0.4043,
+          0.4043,
+          0.4468,
+          0.4468,
+          0.4894,
+          0.4894,
+          0.5106,
+          0.5532,
+          0.5532,
+          0.5745,
+          0.5745,
+          0.5957,
+          0.5957,
+          0.617,
+          0.617,
+          0.6383,
+          0.6383,
+          0.6596,
+          0.6596,
+          0.6809,
+          0.6809,
+          0.7021,
+          0.7021,
+          0.7234,
+          0.7234,
+          0.7447,
+          0.766,
+          0.766,
+          0.7872,
+          0.7872,
+          0.8085,
+          0.8085,
+          0.8298,
+          0.8298,
+          0.8723,
+          0.8723,
+          0.8936,
+          0.8936,
+          0.9149,
+          0.9149,
+          0.9362,
+          0.9362,
+          0.9574,
+          0.9574,
+          0.9787,
+          1.0
+        ]
+      },
+      "threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "accuracy": 0.5034,
+          "recall": 0.9362,
+          "precision": 0.2353,
+          "f1": 0.3761,
+          "confusion_matrix": {
+            "tn": 104,
+            "fp": 143,
+            "fn": 3,
+            "tp": 44
+          }
+        },
+        {
+          "threshold": 0.2,
+          "accuracy": 0.5782,
+          "recall": 0.8936,
+          "precision": 0.2609,
+          "f1": 0.4038,
+          "confusion_matrix": {
+            "tn": 128,
+            "fp": 119,
+            "fn": 5,
+            "tp": 42
+          }
+        },
+        {
+          "threshold": 0.25,
+          "accuracy": 0.6293,
+          "recall": 0.8723,
+          "precision": 0.2847,
+          "f1": 0.4293,
+          "confusion_matrix": {
+            "tn": 144,
+            "fp": 103,
+            "fn": 6,
+            "tp": 41
+          }
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.6565,
+          "recall": 0.8085,
+          "precision": 0.2923,
+          "f1": 0.4294,
+          "confusion_matrix": {
+            "tn": 155,
+            "fp": 92,
+            "fn": 9,
+            "tp": 38
+          }
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.6837,
+          "recall": 0.7872,
+          "precision": 0.3083,
+          "f1": 0.4431,
+          "confusion_matrix": {
+            "tn": 164,
+            "fp": 83,
+            "fn": 10,
+            "tp": 37
+          }
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.6973,
+          "recall": 0.7447,
+          "precision": 0.3125,
+          "f1": 0.4403,
+          "confusion_matrix": {
+            "tn": 170,
+            "fp": 77,
+            "fn": 12,
+            "tp": 35
+          }
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.7381,
+          "recall": 0.7234,
+          "precision": 0.3469,
+          "f1": 0.469,
+          "confusion_matrix": {
+            "tn": 183,
+            "fp": 64,
+            "fn": 13,
+            "tp": 34
+          }
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.7687,
+          "recall": 0.6809,
+          "precision": 0.3765,
+          "f1": 0.4848,
+          "confusion_matrix": {
+            "tn": 194,
+            "fp": 53,
+            "fn": 15,
+            "tp": 32
+          }
+        },
+        {
+          "threshold": 0.55,
+          "accuracy": 0.7925,
+          "recall": 0.6596,
+          "precision": 0.4079,
+          "f1": 0.5041,
+          "confusion_matrix": {
+            "tn": 202,
+            "fp": 45,
+            "fn": 16,
+            "tp": 31
+          }
+        },
+        {
+          "threshold": 0.6,
+          "accuracy": 0.8061,
+          "recall": 0.617,
+          "precision": 0.4265,
+          "f1": 0.5043,
+          "confusion_matrix": {
+            "tn": 208,
+            "fp": 39,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.8333,
+          "recall": 0.5957,
+          "precision": 0.4828,
+          "f1": 0.5333,
+          "confusion_matrix": {
+            "tn": 217,
+            "fp": 30,
+            "fn": 19,
+            "tp": 28
+          }
+        },
+        {
+          "threshold": 0.7,
+          "accuracy": 0.8537,
+          "recall": 0.5532,
+          "precision": 0.5417,
+          "f1": 0.5474,
+          "confusion_matrix": {
+            "tn": 225,
+            "fp": 22,
+            "fn": 21,
+            "tp": 26
+          }
+        },
+        {
+          "threshold": 0.75,
+          "accuracy": 0.8571,
+          "recall": 0.4894,
+          "precision": 0.561,
+          "f1": 0.5227,
+          "confusion_matrix": {
+            "tn": 229,
+            "fp": 18,
+            "fn": 24,
+            "tp": 23
+          }
+        },
+        {
+          "threshold": 0.8,
+          "accuracy": 0.8605,
+          "recall": 0.4468,
+          "precision": 0.5833,
+          "f1": 0.506,
+          "confusion_matrix": {
+            "tn": 232,
+            "fp": 15,
+            "fn": 26,
+            "tp": 21
+          }
+        },
+        {
+          "threshold": 0.85,
+          "accuracy": 0.8707,
+          "recall": 0.383,
+          "precision": 0.6667,
+          "f1": 0.4865,
+          "confusion_matrix": {
+            "tn": 238,
+            "fp": 9,
+            "fn": 29,
+            "tp": 18
+          }
+        }
+      ]
+    },
+    "Naive Bayes": {
+      "roc_auc": 0.8039,
+      "f2_threshold": 0.3274,
+      "at_f2": {
+        "threshold": 0.3274,
+        "accuracy": 0.7279,
+        "recall": 0.7872,
+        "precision": 0.3458,
+        "f1": 0.4805,
+        "confusion_matrix": {
+          "tn": 177,
+          "fp": 70,
+          "fn": 10,
+          "tp": 37
+        }
+      },
+      "at_050": {
+        "threshold": 0.5,
+        "accuracy": 0.7619,
+        "recall": 0.766,
+        "precision": 0.3789,
+        "f1": 0.507,
+        "confusion_matrix": {
+          "tn": 188,
+          "fp": 59,
+          "fn": 11,
+          "tp": 36
+        }
+      },
+      "at_040": {
+        "threshold": 0.4,
+        "accuracy": 0.7483,
+        "recall": 0.766,
+        "precision": 0.3636,
+        "f1": 0.4932,
+        "confusion_matrix": {
+          "tn": 184,
+          "fp": 63,
+          "fn": 11,
+          "tp": 36
+        }
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.004,
+          0.004,
+          0.0121,
+          0.0121,
+          0.0162,
+          0.0162,
+          0.0243,
+          0.0243,
+          0.0283,
+          0.0283,
+          0.0324,
+          0.0324,
+          0.0567,
+          0.0567,
+          0.0607,
+          0.0607,
+          0.0648,
+          0.0648,
+          0.0931,
+          0.0931,
+          0.0972,
+          0.0972,
+          0.1134,
+          0.1134,
+          0.1174,
+          0.1174,
+          0.1215,
+          0.1255,
+          0.1255,
+          0.1296,
+          0.1296,
+          0.1457,
+          0.1457,
+          0.1822,
+          0.1822,
+          0.2065,
+          0.2065,
+          0.2389,
+          0.2389,
+          0.2632,
+          0.2632,
+          0.2915,
+          0.2915,
+          0.3239,
+          0.3239,
+          0.332,
+          0.332,
+          0.6073,
+          0.6073,
+          0.7126,
+          0.7126,
+          0.7449,
+          0.7449,
+          0.9798,
+          0.9798,
+          0.996,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0213,
+          0.1277,
+          0.1277,
+          0.1702,
+          0.1702,
+          0.2128,
+          0.2128,
+          0.2553,
+          0.2553,
+          0.3191,
+          0.3191,
+          0.3617,
+          0.3617,
+          0.4043,
+          0.4043,
+          0.4255,
+          0.4255,
+          0.4468,
+          0.4468,
+          0.4681,
+          0.4681,
+          0.4894,
+          0.4894,
+          0.5106,
+          0.5106,
+          0.5745,
+          0.5745,
+          0.5957,
+          0.5957,
+          0.6383,
+          0.6596,
+          0.6596,
+          0.6809,
+          0.6809,
+          0.7021,
+          0.7021,
+          0.7234,
+          0.7234,
+          0.7447,
+          0.7447,
+          0.766,
+          0.766,
+          0.7872,
+          0.7872,
+          0.8085,
+          0.8085,
+          0.8298,
+          0.8298,
+          0.8511,
+          0.8511,
+          0.8936,
+          0.8936,
+          0.9149,
+          0.9149,
+          0.9362,
+          0.9362,
+          0.9574,
+          0.9574,
+          1.0
+        ]
+      },
+      "threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "accuracy": 0.6871,
+          "recall": 0.8511,
+          "precision": 0.32,
+          "f1": 0.4651,
+          "confusion_matrix": {
+            "tn": 162,
+            "fp": 85,
+            "fn": 7,
+            "tp": 40
+          }
+        },
+        {
+          "threshold": 0.2,
+          "accuracy": 0.6973,
+          "recall": 0.8085,
+          "precision": 0.322,
+          "f1": 0.4606,
+          "confusion_matrix": {
+            "tn": 167,
+            "fp": 80,
+            "fn": 9,
+            "tp": 38
+          }
+        },
+        {
+          "threshold": 0.25,
+          "accuracy": 0.7109,
+          "recall": 0.8085,
+          "precision": 0.3333,
+          "f1": 0.472,
+          "confusion_matrix": {
+            "tn": 171,
+            "fp": 76,
+            "fn": 9,
+            "tp": 38
+          }
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.7245,
+          "recall": 0.8085,
+          "precision": 0.3455,
+          "f1": 0.4841,
+          "confusion_matrix": {
+            "tn": 175,
+            "fp": 72,
+            "fn": 9,
+            "tp": 38
+          }
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.7449,
+          "recall": 0.7872,
+          "precision": 0.3627,
+          "f1": 0.4966,
+          "confusion_matrix": {
+            "tn": 182,
+            "fp": 65,
+            "fn": 10,
+            "tp": 37
+          }
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.7483,
+          "recall": 0.766,
+          "precision": 0.3636,
+          "f1": 0.4932,
+          "confusion_matrix": {
+            "tn": 184,
+            "fp": 63,
+            "fn": 11,
+            "tp": 36
+          }
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.7517,
+          "recall": 0.766,
+          "precision": 0.3673,
+          "f1": 0.4966,
+          "confusion_matrix": {
+            "tn": 185,
+            "fp": 62,
+            "fn": 11,
+            "tp": 36
+          }
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.7619,
+          "recall": 0.766,
+          "precision": 0.3789,
+          "f1": 0.507,
+          "confusion_matrix": {
+            "tn": 188,
+            "fp": 59,
+            "fn": 11,
+            "tp": 36
+          }
+        },
+        {
+          "threshold": 0.55,
+          "accuracy": 0.7687,
+          "recall": 0.7447,
+          "precision": 0.3846,
+          "f1": 0.5072,
+          "confusion_matrix": {
+            "tn": 191,
+            "fp": 56,
+            "fn": 12,
+            "tp": 35
+          }
+        },
+        {
+          "threshold": 0.6,
+          "accuracy": 0.7857,
+          "recall": 0.7447,
+          "precision": 0.407,
+          "f1": 0.5263,
+          "confusion_matrix": {
+            "tn": 196,
+            "fp": 51,
+            "fn": 12,
+            "tp": 35
+          }
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.7891,
+          "recall": 0.7234,
+          "precision": 0.4096,
+          "f1": 0.5231,
+          "confusion_matrix": {
+            "tn": 198,
+            "fp": 49,
+            "fn": 13,
+            "tp": 34
+          }
+        },
+        {
+          "threshold": 0.7,
+          "accuracy": 0.8027,
+          "recall": 0.7021,
+          "precision": 0.4286,
+          "f1": 0.5323,
+          "confusion_matrix": {
+            "tn": 203,
+            "fp": 44,
+            "fn": 14,
+            "tp": 33
+          }
+        },
+        {
+          "threshold": 0.75,
+          "accuracy": 0.8095,
+          "recall": 0.7021,
+          "precision": 0.44,
+          "f1": 0.541,
+          "confusion_matrix": {
+            "tn": 205,
+            "fp": 42,
+            "fn": 14,
+            "tp": 33
+          }
+        },
+        {
+          "threshold": 0.8,
+          "accuracy": 0.8197,
+          "recall": 0.7021,
+          "precision": 0.4583,
+          "f1": 0.5546,
+          "confusion_matrix": {
+            "tn": 208,
+            "fp": 39,
+            "fn": 14,
+            "tp": 33
+          }
+        },
+        {
+          "threshold": 0.85,
+          "accuracy": 0.8299,
+          "recall": 0.7021,
+          "precision": 0.4783,
+          "f1": 0.569,
+          "confusion_matrix": {
+            "tn": 211,
+            "fp": 36,
+            "fn": 14,
+            "tp": 33
+          }
+        }
+      ]
+    },
+    "Decision Tree": {
+      "roc_auc": 0.6635,
+      "f2_threshold": 0.4972,
+      "at_f2": {
+        "threshold": 0.4972,
+        "accuracy": 0.6565,
+        "recall": 0.5745,
+        "precision": 0.25,
+        "f1": 0.3484,
+        "confusion_matrix": {
+          "tn": 166,
+          "fp": 81,
+          "fn": 20,
+          "tp": 27
+        }
+      },
+      "at_050": {
+        "threshold": 0.5,
+        "accuracy": 0.6565,
+        "recall": 0.5745,
+        "precision": 0.25,
+        "f1": 0.3484,
+        "confusion_matrix": {
+          "tn": 166,
+          "fp": 81,
+          "fn": 20,
+          "tp": 27
+        }
+      },
+      "at_040": {
+        "threshold": 0.4,
+        "accuracy": 0.6497,
+        "recall": 0.617,
+        "precision": 0.2544,
+        "f1": 0.3602,
+        "confusion_matrix": {
+          "tn": 162,
+          "fp": 85,
+          "fn": 18,
+          "tp": 29
+        }
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0081,
+          0.0283,
+          0.0324,
+          0.0526,
+          0.0648,
+          0.0729,
+          0.085,
+          0.1255,
+          0.1417,
+          0.17,
+          0.2308,
+          0.2389,
+          0.251,
+          0.2955,
+          0.3158,
+          0.3279,
+          0.3441,
+          0.3684,
+          0.3887,
+          0.6235,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0426,
+          0.2128,
+          0.2553,
+          0.2766,
+          0.2766,
+          0.3404,
+          0.3404,
+          0.3404,
+          0.4468,
+          0.4468,
+          0.4681,
+          0.5106,
+          0.5319,
+          0.5532,
+          0.5532,
+          0.5745,
+          0.617,
+          0.6383,
+          0.6596,
+          0.7447,
+          1.0
+        ]
+      },
+      "threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "accuracy": 0.619,
+          "recall": 0.6596,
+          "precision": 0.2441,
+          "f1": 0.3563,
+          "confusion_matrix": {
+            "tn": 151,
+            "fp": 96,
+            "fn": 16,
+            "tp": 31
+          }
+        },
+        {
+          "threshold": 0.2,
+          "accuracy": 0.6327,
+          "recall": 0.6383,
+          "precision": 0.2479,
+          "f1": 0.3571,
+          "confusion_matrix": {
+            "tn": 156,
+            "fp": 91,
+            "fn": 17,
+            "tp": 30
+          }
+        },
+        {
+          "threshold": 0.25,
+          "accuracy": 0.6497,
+          "recall": 0.617,
+          "precision": 0.2544,
+          "f1": 0.3602,
+          "confusion_matrix": {
+            "tn": 162,
+            "fp": 85,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.6497,
+          "recall": 0.617,
+          "precision": 0.2544,
+          "f1": 0.3602,
+          "confusion_matrix": {
+            "tn": 162,
+            "fp": 85,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.6497,
+          "recall": 0.617,
+          "precision": 0.2544,
+          "f1": 0.3602,
+          "confusion_matrix": {
+            "tn": 162,
+            "fp": 85,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.6497,
+          "recall": 0.617,
+          "precision": 0.2544,
+          "f1": 0.3602,
+          "confusion_matrix": {
+            "tn": 162,
+            "fp": 85,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.6565,
+          "recall": 0.5745,
+          "precision": 0.25,
+          "f1": 0.3484,
+          "confusion_matrix": {
+            "tn": 166,
+            "fp": 81,
+            "fn": 20,
+            "tp": 27
+          }
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.6565,
+          "recall": 0.5745,
+          "precision": 0.25,
+          "f1": 0.3484,
+          "confusion_matrix": {
+            "tn": 166,
+            "fp": 81,
+            "fn": 20,
+            "tp": 27
+          }
+        },
+        {
+          "threshold": 0.55,
+          "accuracy": 0.6803,
+          "recall": 0.5532,
+          "precision": 0.2626,
+          "f1": 0.3562,
+          "confusion_matrix": {
+            "tn": 174,
+            "fp": 73,
+            "fn": 21,
+            "tp": 26
+          }
+        },
+        {
+          "threshold": 0.6,
+          "accuracy": 0.7143,
+          "recall": 0.5319,
+          "precision": 0.2874,
+          "f1": 0.3731,
+          "confusion_matrix": {
+            "tn": 185,
+            "fp": 62,
+            "fn": 22,
+            "tp": 25
+          }
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.7687,
+          "recall": 0.4468,
+          "precision": 0.3333,
+          "f1": 0.3818,
+          "confusion_matrix": {
+            "tn": 205,
+            "fp": 42,
+            "fn": 26,
+            "tp": 21
+          }
+        },
+        {
+          "threshold": 0.7,
+          "accuracy": 0.7925,
+          "recall": 0.4468,
+          "precision": 0.375,
+          "f1": 0.4078,
+          "confusion_matrix": {
+            "tn": 212,
+            "fp": 35,
+            "fn": 26,
+            "tp": 21
+          }
+        },
+        {
+          "threshold": 0.75,
+          "accuracy": 0.8231,
+          "recall": 0.3404,
+          "precision": 0.4324,
+          "f1": 0.381,
+          "confusion_matrix": {
+            "tn": 226,
+            "fp": 21,
+            "fn": 31,
+            "tp": 16
+          }
+        },
+        {
+          "threshold": 0.8,
+          "accuracy": 0.8231,
+          "recall": 0.3404,
+          "precision": 0.4324,
+          "f1": 0.381,
+          "confusion_matrix": {
+            "tn": 226,
+            "fp": 21,
+            "fn": 31,
+            "tp": 16
+          }
+        },
+        {
+          "threshold": 0.85,
+          "accuracy": 0.8299,
+          "recall": 0.2766,
+          "precision": 0.4483,
+          "f1": 0.3421,
+          "confusion_matrix": {
+            "tn": 231,
+            "fp": 16,
+            "fn": 34,
+            "tp": 13
+          }
+        }
+      ]
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.817,
+      "f2_threshold": 0.176,
+      "at_f2": {
+        "threshold": 0.176,
+        "accuracy": 0.7857,
+        "recall": 0.7447,
+        "precision": 0.407,
+        "f1": 0.5263,
+        "confusion_matrix": {
+          "tn": 196,
+          "fp": 51,
+          "fn": 12,
+          "tp": 35
+        }
+      },
+      "at_050": {
+        "threshold": 0.5,
+        "accuracy": 0.8673,
+        "recall": 0.2979,
+        "precision": 0.7,
+        "f1": 0.4179,
+        "confusion_matrix": {
+          "tn": 241,
+          "fp": 6,
+          "fn": 33,
+          "tp": 14
+        }
+      },
+      "at_040": {
+        "threshold": 0.4,
+        "accuracy": 0.8776,
+        "recall": 0.5106,
+        "precision": 0.6486,
+        "f1": 0.5714,
+        "confusion_matrix": {
+          "tn": 234,
+          "fp": 13,
+          "fn": 23,
+          "tp": 24
+        }
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.004,
+          0.004,
+          0.0081,
+          0.0081,
+          0.0243,
+          0.0243,
+          0.0364,
+          0.0364,
+          0.0405,
+          0.0405,
+          0.0445,
+          0.0445,
+          0.0526,
+          0.0526,
+          0.0567,
+          0.0567,
+          0.0648,
+          0.0648,
+          0.081,
+          0.081,
+          0.1296,
+          0.1296,
+          0.1377,
+          0.1377,
+          0.1457,
+          0.1457,
+          0.1943,
+          0.1943,
+          0.2065,
+          0.2065,
+          0.2186,
+          0.2186,
+          0.2672,
+          0.2672,
+          0.2834,
+          0.2834,
+          0.4049,
+          0.4049,
+          0.4211,
+          0.4211,
+          0.5304,
+          0.5304,
+          0.5911,
+          0.5911,
+          0.6721,
+          0.6721,
+          0.7004,
+          0.7004,
+          0.7166,
+          0.7166,
+          0.8785,
+          0.8785,
+          0.9838,
+          0.9838,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0213,
+          0.0638,
+          0.0638,
+          0.1702,
+          0.1702,
+          0.1915,
+          0.1915,
+          0.3191,
+          0.3191,
+          0.3617,
+          0.3617,
+          0.383,
+          0.383,
+          0.4043,
+          0.4043,
+          0.5106,
+          0.5106,
+          0.5532,
+          0.5532,
+          0.5745,
+          0.5745,
+          0.5957,
+          0.5957,
+          0.6383,
+          0.6383,
+          0.6809,
+          0.6809,
+          0.7021,
+          0.7021,
+          0.7234,
+          0.7234,
+          0.7447,
+          0.7447,
+          0.766,
+          0.766,
+          0.7872,
+          0.7872,
+          0.8085,
+          0.8085,
+          0.8298,
+          0.8298,
+          0.8511,
+          0.8511,
+          0.8723,
+          0.8723,
+          0.8936,
+          0.8936,
+          0.9149,
+          0.9149,
+          0.9362,
+          0.9362,
+          0.9574,
+          0.9574,
+          0.9787,
+          0.9787,
+          1.0,
+          1.0
+        ]
+      },
+      "threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "accuracy": 0.7585,
+          "recall": 0.766,
+          "precision": 0.375,
+          "f1": 0.5035,
+          "confusion_matrix": {
+            "tn": 187,
+            "fp": 60,
+            "fn": 11,
+            "tp": 36
+          }
+        },
+        {
+          "threshold": 0.2,
+          "accuracy": 0.7959,
+          "recall": 0.7021,
+          "precision": 0.4177,
+          "f1": 0.5238,
+          "confusion_matrix": {
+            "tn": 201,
+            "fp": 46,
+            "fn": 14,
+            "tp": 33
+          }
+        },
+        {
+          "threshold": 0.25,
+          "accuracy": 0.8299,
+          "recall": 0.617,
+          "precision": 0.4754,
+          "f1": 0.537,
+          "confusion_matrix": {
+            "tn": 215,
+            "fp": 32,
+            "fn": 18,
+            "tp": 29
+          }
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.8605,
+          "recall": 0.5957,
+          "precision": 0.56,
+          "f1": 0.5773,
+          "confusion_matrix": {
+            "tn": 225,
+            "fp": 22,
+            "fn": 19,
+            "tp": 28
+          }
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.8673,
+          "recall": 0.5745,
+          "precision": 0.587,
+          "f1": 0.5806,
+          "confusion_matrix": {
+            "tn": 228,
+            "fp": 19,
+            "fn": 20,
+            "tp": 27
+          }
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.8776,
+          "recall": 0.5106,
+          "precision": 0.6486,
+          "f1": 0.5714,
+          "confusion_matrix": {
+            "tn": 234,
+            "fp": 13,
+            "fn": 23,
+            "tp": 24
+          }
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.8673,
+          "recall": 0.383,
+          "precision": 0.6429,
+          "f1": 0.48,
+          "confusion_matrix": {
+            "tn": 237,
+            "fp": 10,
+            "fn": 29,
+            "tp": 18
+          }
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.8673,
+          "recall": 0.2979,
+          "precision": 0.7,
+          "f1": 0.4179,
+          "confusion_matrix": {
+            "tn": 241,
+            "fp": 6,
+            "fn": 33,
+            "tp": 14
+          }
+        },
+        {
+          "threshold": 0.55,
+          "accuracy": 0.8537,
+          "recall": 0.1915,
+          "precision": 0.6429,
+          "f1": 0.2951,
+          "confusion_matrix": {
+            "tn": 242,
+            "fp": 5,
+            "fn": 38,
+            "tp": 9
+          }
+        },
+        {
+          "threshold": 0.6,
+          "accuracy": 0.8639,
+          "recall": 0.1915,
+          "precision": 0.8182,
+          "f1": 0.3103,
+          "confusion_matrix": {
+            "tn": 245,
+            "fp": 2,
+            "fn": 38,
+            "tp": 9
+          }
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.8639,
+          "recall": 0.1702,
+          "precision": 0.8889,
+          "f1": 0.2857,
+          "confusion_matrix": {
+            "tn": 246,
+            "fp": 1,
+            "fn": 39,
+            "tp": 8
+          }
+        },
+        {
+          "threshold": 0.7,
+          "accuracy": 0.8639,
+          "recall": 0.1702,
+          "precision": 0.8889,
+          "f1": 0.2857,
+          "confusion_matrix": {
+            "tn": 246,
+            "fp": 1,
+            "fn": 39,
+            "tp": 8
+          }
+        },
+        {
+          "threshold": 0.75,
+          "accuracy": 0.8503,
+          "recall": 0.0851,
+          "precision": 0.8,
+          "f1": 0.1538,
+          "confusion_matrix": {
+            "tn": 246,
+            "fp": 1,
+            "fn": 43,
+            "tp": 4
+          }
+        },
+        {
+          "threshold": 0.8,
+          "accuracy": 0.8469,
+          "recall": 0.0638,
+          "precision": 0.75,
+          "f1": 0.1176,
+          "confusion_matrix": {
+            "tn": 246,
+            "fp": 1,
+            "fn": 44,
+            "tp": 3
+          }
+        },
+        {
+          "threshold": 0.85,
+          "accuracy": 0.8503,
+          "recall": 0.0638,
+          "precision": 1.0,
+          "f1": 0.12,
+          "confusion_matrix": {
+            "tn": 247,
+            "fp": 0,
+            "fn": 44,
+            "tp": 3
+          }
+        }
+      ]
+    }
+  },
+  "global_feature_importance": [
+    {
+      "feature": "OverTime",
+      "label": "Lembur (OverTime)",
+      "importance": 0.11532,
+      "std": 0.01934,
+      "insight": "Karyawan yang sering lembur memiliki tingkat resign hampir 3x lebih tinggi dibanding yang tidak lembur."
+    },
+    {
+      "feature": "YearsInCurrentRole",
+      "label": "Lama di Posisi Saat Ini (Tahun)",
+      "importance": 0.1104,
+      "std": 0.03411,
+      "insight": "Terlalu sebentar atau terlalu lama stagnan di satu peran memengaruhi kepuasan karir."
+    },
+    {
+      "feature": "JobLevel",
+      "label": "Level Jabatan (1-5)",
+      "importance": 0.05644,
+      "std": 0.01381,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "TotalWorkingYears",
+      "label": "Total Pengalaman Kerja (Tahun)",
+      "importance": 0.03428,
+      "std": 0.0239,
+      "insight": "Total jam terbang profesional berkorelasi dengan stabilitas dan level senioritas."
+    },
+    {
+      "feature": "YearsAtCompany",
+      "label": "Masa Kerja di Perusahaan (Tahun)",
+      "importance": 0.02765,
+      "std": 0.02095,
+      "insight": "Karyawan pada 1-2 tahun pertama memiliki risiko pindah paling rentan."
+    },
+    {
+      "feature": "NumCompaniesWorked",
+      "label": "Jumlah Perusahaan Sebelumnya",
+      "importance": 0.02741,
+      "std": 0.01341,
+      "insight": "Riwayat sering berpindah perusahaan meningkatkan kecenderungan job-hopping."
+    },
+    {
+      "feature": "MonthlyIncome",
+      "label": "Gaji Bulanan (USD)",
+      "importance": 0.02731,
+      "std": 0.01614,
+      "insight": "Gaji bulanan di bawah rata-rata level jabatan meningkatkan dorongan pindah ke kompetitor."
+    },
+    {
+      "feature": "MaritalStatus",
+      "label": "Status Pernikahan",
+      "importance": 0.02287,
+      "std": 0.00765,
+      "insight": "Karyawan berstatus Single cenderung memiliki mobilitas karir yang lebih tinggi."
+    },
+    {
+      "feature": "YearsSinceLastPromotion",
+      "label": "Tahun Sejak Promosi Terakhir",
+      "importance": 0.02175,
+      "std": 0.00738,
+      "insight": "Ketiadaan promosi dalam waktu lama menurunkan motivasi karyawan berprestasi."
+    },
+    {
+      "feature": "BusinessTravel",
+      "label": "Frekuensi Perjalanan Dinas",
+      "importance": 0.02152,
+      "std": 0.00803,
+      "insight": "Perjalanan dinas terlalu sering (Travel_Frequently) memperberat beban fisik karyawan."
+    },
+    {
+      "feature": "JobSatisfaction",
+      "label": "Kepuasan Kerja (1-4)",
+      "importance": 0.01858,
+      "std": 0.00534,
+      "insight": "Skor kepuasan kerja rendah (1-2) adalah sinyal langsung ketidaknyamanan peran."
+    },
+    {
+      "feature": "EnvironmentSatisfaction",
+      "label": "Kepuasan Lingkungan Kerja (1-4)",
+      "importance": 0.01741,
+      "std": 0.00944,
+      "insight": "Lingkungan kerja yang kurang kondusif mempercepat keputusan resign."
+    },
+    {
+      "feature": "TrainingTimesLastYear",
+      "label": "Frekuensi Pelatihan Tahun Lalu",
+      "importance": 0.01152,
+      "std": 0.00332,
+      "insight": "Minimnya pelatihan mengurangi persepsi pengembangan karir di perusahaan."
+    },
+    {
+      "feature": "JobInvolvement",
+      "label": "Keterlibatan Kerja (1-4)",
+      "importance": 0.01075,
+      "std": 0.00943,
+      "insight": "Keterlibatan kerja yang rendah menandakan kurangnya rasa memiliki terhadap pekerjaan."
+    },
+    {
+      "feature": "EducationField",
+      "label": "Bidang Pendidikan",
+      "importance": 0.00916,
+      "std": 0.00497,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "Gender",
+      "label": "Jenis Kelamin",
+      "importance": 0.00726,
+      "std": 0.00297,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "StockOptionLevel",
+      "label": "Level Opsi Saham (0-3)",
+      "importance": 0.00717,
+      "std": 0.00405,
+      "insight": "Karyawan tanpa opsi saham (Level 0) kurang memiliki ikatan retensi jangka panjang."
+    },
+    {
+      "feature": "JobRole",
+      "label": "Jabatan / Posisi",
+      "importance": 0.00701,
+      "std": 0.01373,
+      "insight": "Peran Sales Representative dan Laboratory Technician secara historis memiliki attrition tertinggi."
+    },
+    {
+      "feature": "DistanceFromHome",
+      "label": "Jarak Rumah ke Kantor (km/mil)",
+      "importance": 0.00596,
+      "std": 0.00861,
+      "insight": "Jarak komuter yang jauh memperbesar kelelahan fisik dan biaya transportasi harian."
+    },
+    {
+      "feature": "YearsWithCurrManager",
+      "label": "Lama Bersama Manajer Saat Ini (Tahun)",
+      "importance": 0.00524,
+      "std": 0.00594,
+      "insight": "Hubungan dan stabilitas kepemimpinan manajer sangat memengaruhi retensi."
+    },
+    {
+      "feature": "RelationshipSatisfaction",
+      "label": "Kepuasan Relasi Kerja (1-4)",
+      "importance": 0.00505,
+      "std": 0.0062,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "PercentSalaryHike",
+      "label": "Persentase Kenaikan Gaji (%)",
+      "importance": 0.00144,
+      "std": 0.00338,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "Education",
+      "label": "Tingkat Pendidikan (1=SMA s.d. 5=Doktor)",
+      "importance": 7e-05,
+      "std": 3e-05,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "PerformanceRating",
+      "label": "Penilaian Kinerja (3=Baik, 4=Istimewa)",
+      "importance": 7e-05,
+      "std": 0.00119,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "Age",
+      "label": "Usia Karyawan (Tahun)",
+      "importance": -7e-05,
+      "std": 0.0024,
+      "insight": "Karyawan usia muda (di bawah 30 tahun) lebih aktif mencari peluang karir baru."
+    },
+    {
+      "feature": "HourlyRate",
+      "label": "Tarif Per Jam (USD)",
+      "importance": -0.00036,
+      "std": 0.00072,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "WorkLifeBalance",
+      "label": "Keseimbangan Kerja-Hidup (1-4)",
+      "importance": -0.00036,
+      "std": 0.00437,
+      "insight": "Ketidakseimbangan waktu kerja dan kehidupan pribadi (skor 1-2) memicu burnout."
+    },
+    {
+      "feature": "MonthlyRate",
+      "label": "Tarif Bulanan Internal (USD)",
+      "importance": -0.00047,
+      "std": 0.0007,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    },
+    {
+      "feature": "Department",
+      "label": "Departemen",
+      "importance": -0.00288,
+      "std": 0.00299,
+      "insight": "Departemen Sales umumnya mengalami tekanan target dan turnover lebih tinggi dibanding R&D."
+    },
+    {
+      "feature": "DailyRate",
+      "label": "Tarif Harian (USD)",
+      "importance": -0.00596,
+      "std": 0.00312,
+      "insight": "Berkontribusi pada pola risiko attrition karyawan."
+    }
+  ],
+  "eda_highlights": {
+    "by_overtime": [
+      {
+        "group": "Yes",
+        "total": 416,
+        "resign": 127,
+        "attrition_rate": 30.53
+      },
+      {
+        "group": "No",
+        "total": 1054,
+        "resign": 110,
+        "attrition_rate": 10.44
+      }
+    ],
+    "by_job_role": [
+      {
+        "group": "Sales Representative",
+        "total": 83,
+        "resign": 33,
+        "attrition_rate": 39.76
+      },
+      {
+        "group": "Laboratory Technician",
+        "total": 259,
+        "resign": 62,
+        "attrition_rate": 23.94
+      },
+      {
+        "group": "Human Resources",
+        "total": 52,
+        "resign": 12,
+        "attrition_rate": 23.08
+      },
+      {
+        "group": "Sales Executive",
+        "total": 326,
+        "resign": 57,
+        "attrition_rate": 17.48
+      },
+      {
+        "group": "Research Scientist",
+        "total": 292,
+        "resign": 47,
+        "attrition_rate": 16.1
+      },
+      {
+        "group": "Manufacturing Director",
+        "total": 145,
+        "resign": 10,
+        "attrition_rate": 6.9
+      },
+      {
+        "group": "Healthcare Representative",
+        "total": 131,
+        "resign": 9,
+        "attrition_rate": 6.87
+      },
+      {
+        "group": "Manager",
+        "total": 102,
+        "resign": 5,
+        "attrition_rate": 4.9
+      },
+      {
+        "group": "Research Director",
+        "total": 80,
+        "resign": 2,
+        "attrition_rate": 2.5
+      }
+    ],
+    "by_income_bracket": [
+      {
+        "group": "< $3,000",
+        "total": 395,
+        "resign": 113,
+        "attrition_rate": 28.61
+      },
+      {
+        "group": "$3,000 - $6,000",
+        "total": 519,
+        "resign": 66,
+        "attrition_rate": 12.72
+      },
+      {
+        "group": "$6,000 - $10,000",
+        "total": 275,
+        "resign": 33,
+        "attrition_rate": 12.0
+      },
+      {
+        "group": "> $10,000",
+        "total": 281,
+        "resign": 25,
+        "attrition_rate": 8.9
+      }
+    ],
+    "by_age_group": [
+      {
+        "group": "18-25 Tahun",
+        "total": 123,
+        "resign": 44,
+        "attrition_rate": 35.77
+      },
+      {
+        "group": "26-35 Tahun",
+        "total": 606,
+        "resign": 116,
+        "attrition_rate": 19.14
+      },
+      {
+        "group": "36-45 Tahun",
+        "total": 468,
+        "resign": 43,
+        "attrition_rate": 9.19
+      },
+      {
+        "group": "46-60 Tahun",
+        "total": 273,
+        "resign": 34,
+        "attrition_rate": 12.45
+      }
+    ],
+    "by_job_satisfaction": [
+      {
+        "group": "1.0",
+        "total": 289,
+        "resign": 66,
+        "attrition_rate": 22.84
+      },
+      {
+        "group": "2.0",
+        "total": 280,
+        "resign": 46,
+        "attrition_rate": 16.43
+      },
+      {
+        "group": "3.0",
+        "total": 442,
+        "resign": 73,
+        "attrition_rate": 16.52
+      },
+      {
+        "group": "4.0",
+        "total": 459,
+        "resign": 52,
+        "attrition_rate": 11.33
+      }
+    ],
+    "high_risk_segments": [
+      {
+        "group": "Seluruh karyawan",
+        "total": 1470,
+        "resign": 237,
+        "attrition_rate": 16.12
+      },
+      {
+        "group": "Lembur",
+        "total": 416,
+        "resign": 127,
+        "attrition_rate": 30.53
+      },
+      {
+        "group": "Lembur + gaji 25% terbawah",
+        "total": 106,
+        "resign": 62,
+        "attrition_rate": 58.49
+      },
+      {
+        "group": "Lembur + JobLevel 1",
+        "total": 156,
+        "resign": 82,
+        "attrition_rate": 52.56
+      },
+      {
+        "group": "Lembur + JobLevel 1 + Single",
+        "total": 59,
+        "resign": 40,
+        "attrition_rate": 67.8
+      },
+      {
+        "group": "Tanpa lembur + JobLevel >= 2 + bukan Single",
+        "total": 471,
+        "resign": 32,
+        "attrition_rate": 6.79
+      }
+    ]
+  }
+}

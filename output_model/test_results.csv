@@ -1,0 +1,5 @@
+Model,Threshold,ROC-AUC,Accuracy,Precision,Recall,F1
+Logistic Regression (baseline),0.5738,0.8134,0.7993,0.4167,0.6383,0.5042
+Naive Bayes,0.3274,0.8039,0.7279,0.3458,0.7872,0.4805
+Decision Tree,0.4972,0.6635,0.6565,0.25,0.5745,0.3484
+Gradient Boosting,0.176,0.817,0.7857,0.407,0.7447,0.5263

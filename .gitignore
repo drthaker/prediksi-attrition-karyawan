@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & local secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Dataset mentah & duplikat Excel (jalankan `python fetch_dataset.py` untuk mengunduh ulang)
+data/
+*.xlsx
+
+# Seluruh file notebook (.ipynb) & checkpoint
+*.ipynb
+.ipynb_checkpoints/
+
+# Aset gambar presentasi Slide 9
+diagram_arsitektur_slide9.png
+diagram_arsitektur_slide9_transparan.png
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
