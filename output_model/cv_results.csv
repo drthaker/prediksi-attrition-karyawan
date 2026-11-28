@@ -1,5 +1,5 @@
 Model,AUC train,AUC val,AUC val std,Gap AUC (train-val),Recall val,Precision val,F1 val,Status
-Logistic Regression (baseline),0.8985,0.8434,0.0253,0.055,0.7368,0.4061,0.5217,agak overfit
-Naive Bayes,0.8128,0.7996,0.0424,0.0132,0.6684,0.4184,0.5086,wajar
-Decision Tree,0.9143,0.743,0.0484,0.1714,0.6684,0.3265,0.4368,OVERFIT
-Gradient Boosting,0.9085,0.8471,0.023,0.0614,0.3947,0.8281,0.5239,agak overfit
+Logistic Regression (baseline),0.8927,0.8427,0.0248,0.0499,0.7316,0.4142,0.5265,wajar
+Naive Bayes,0.8116,0.7988,0.0423,0.0128,0.6737,0.4212,0.5124,wajar
+Decision Tree,0.8662,0.7515,0.0393,0.1146,0.6947,0.3256,0.4429,OVERFIT
+Gradient Boosting,0.9052,0.8501,0.0226,0.0551,0.4158,0.8333,0.5434,agak overfit

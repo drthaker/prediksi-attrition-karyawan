@@ -1,8 +1,8 @@
 # Prediksi Attrition Karyawan (HR Early Warning System)
 
-Aplikasi purwarupa **Streamlit** dan *pipeline* **scikit-learn** untuk memprediksi risiko *resign* (attrition) karyawan berdasarkan dataset IBM HR Analytics (`1.470` karyawan, `30` fitur aktif + `9` fitur rekayasa dari `hr_prep.py`).
+Aplikasi purwarupa **Streamlit** dan *pipeline* **scikit-learn** untuk memprediksi risiko *resign* (attrition) karyawan berdasarkan dataset IBM HR Analytics (`1.470` karyawan, `27` fitur aktif + `9` fitur rekayasa dari `hr_prep.py`).
 
-Model utama yang digunakan adalah **Logistic Regression (`class_weight="balanced"`)** dengan kalibrasi ambang batas (*threshold*) **F2 = `0,5738`** guna memprioritaskan deteksi dini karyawan berisiko (**Recall**).
+Model utama yang digunakan adalah **Logistic Regression (`class_weight="balanced"`)** dengan kalibrasi ambang batas (*threshold*) **F2 = `0,6505`** guna memprioritaskan deteksi dini karyawan berisiko (**Recall**).
 
 ---
 
@@ -10,7 +10,7 @@ Model utama yang digunakan adalah **Logistic Regression (`class_weight="balanced
 
 1. **Prediksi & Solusi HR (`Tab 1`)**
    - 3 profil skenario demo (`Kasus 1: Risiko Tinggi`, `Kasus 2: Waspada`, `Kasus 3: Aman / Stabil`) serta tombol `Reset ke Default`.
-   - Pengaturan 14 fitur utama (dan 16 fitur pelengkap yang otomatis terisi nilai median/modus).
+   - Pengaturan 14 fitur utama (dan 13 fitur pelengkap yang otomatis terisi nilai median/modus).
    - Skor probabilitas *resign*, tier risiko, grafik kontribusi lokal top 6 faktor, prioritas tindakan HR, dan simulator intervensi **What-If**.
    - Sidebar mendukung pergantian 4 model hasil tuning (`Logistic Regression`, `Gradient Boosting`, `Naive Bayes`, `Decision Tree`) maupun unggah file `.joblib`/`.pkl` kustom.
 
@@ -49,10 +49,10 @@ python train_baseline.py
 
 | Model | Threshold F2 | ROC-AUC | Recall | Precision | F1-Score | Accuracy |
 |---|---:|---:|---:|---:|---:|---:|
-| **Logistic Regression (Final)** | **0.5738** | **0.8134** | **63.83%** | **41.67%** | **50.42%** | **79.93%** |
-| Gradient Boosting | 0.1760 | 0.8170 | 74.47% | 40.70% | 52.63% | 78.57% |
-| Naive Bayes | 0.3274 | 0.8039 | 78.72% | 34.58% | 48.05% | 72.79% |
-| Decision Tree | 0.4972 | 0.6635 | 57.45% | 25.00% | 34.84% | 65.65% |
+| **Logistic Regression (Final)** | **0.6505** | **0.8273** | **59.57%** | **51.85%** | **55.45%** | **84.69%** |
+| Gradient Boosting | 0.1825 | 0.8110 | 74.47% | 40.70% | 52.63% | 78.57% |
+| Naive Bayes | 0.2725 | 0.8050 | 80.85% | 34.23% | 48.10% | 72.11% |
+| Decision Tree | 0.4855 | 0.6619 | 48.94% | 27.71% | 35.38% | 71.43% |
 
 ---
 

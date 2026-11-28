@@ -5,7 +5,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.pipeline import Pipeline
 
-DROP_COLS = ["EmployeeCount", "StandardHours", "Over18", "EmployeeNumber"]
+DROP_COLS = ["EmployeeCount", "StandardHours", "Over18", "EmployeeNumber", "DailyRate", "HourlyRate", "MonthlyRate"]
 TARGET = "Attrition"
 
 
@@ -62,11 +62,8 @@ ORDINAL_COLS = [
 ]
 NUM_COLS = [
     "Age",
-    "DailyRate",
     "DistanceFromHome",
-    "HourlyRate",
     "MonthlyIncome",
-    "MonthlyRate",
     "NumCompaniesWorked",
     "PercentSalaryHike",
     "TotalWorkingYears",

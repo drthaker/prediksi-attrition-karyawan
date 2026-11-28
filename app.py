@@ -491,7 +491,7 @@ def render_feature_widget(col: str, schema: dict[str, Any], use_short_label: boo
             format_func=lambda v: PERFORMANCE_LABELS.get(v, str(v)),
             key=key,
         )
-    if col in ("MonthlyIncome", "DailyRate", "HourlyRate", "MonthlyRate"):
+    if col in ("MonthlyIncome"):
         step = 100 if col in ("MonthlyIncome", "MonthlyRate") else 5
         return st.number_input(label, min_value=min_v, max_value=max_v, step=step, key=key)
 
@@ -1050,11 +1050,11 @@ def render_tab_evaluation(meta: dict[str, Any]) -> None:
                 st.caption("Validasi Tingkat Risiko Model pada Data Uji (294 Karyawan, Rata-rata Resign 16,0%):")
                 df_val_tier = pd.DataFrame(
                     [
-                        {"Tingkat Risiko Model": "Tinggi (>= 0,574)", "Jumlah": 72, "Resign Aktual": 30, "Rate (%)": "41,7%"},
-                        {"Tingkat Risiko Model": "Sedang (0,344 - 0,573)", "Jumlah": 49, "Resign Aktual": 7, "Rate (%)": "14,3%"},
-                        {"Tingkat Risiko Model": "Rendah (< 0,344)", "Jumlah": 173, "Resign Aktual": 10, "Rate (%)": "5,8%"},
+                        {"Tingkat Risiko Model": "Tinggi (>= 0,6505)", "Jumlah": 54, "Resign Aktual": 28, "Rate (%)": "51,9%"},
+                        {"Tingkat Risiko Model": "Sedang (0,390 - 0,650)", "Jumlah": 57, "Resign Aktual": 9, "Rate (%)": "15,8%"},
+                        {"Tingkat Risiko Model": "Rendah (< 0,390)", "Jumlah": 183, "Resign Aktual": 10, "Rate (%)": "5,5%"},
                     ]
-                )
+                )                
                 st.dataframe(df_val_tier, width="stretch", hide_index=True)
 
         with o4_right:
@@ -1157,13 +1157,13 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         <text x="632" y="99" fill="#e9d5ff" font-size="9.2" font-weight="700" text-anchor="middle">DIPAKAI ULANG</text>
 
         <rect x="320" y="112" width="354" height="31" rx="6" fill="#1e293b"/>
-        <text x="331" y="131" fill="#e2e8f0" font-size="11.2">a. FeatureEngineer: Drop 4 noise &amp; buat +9 fitur baru</text>
+        <text x="331" y="131" fill="#e2e8f0" font-size="11.2">a. FeatureEngineer: Drop 7 noise &amp; buat +9 fitur baru</text>
 
         <rect x="320" y="151" width="354" height="31" rx="6" fill="#1e293b"/>
         <text x="331" y="170" fill="#e2e8f0" font-size="11.2">b. ColumnTransformer: StandardScaler + OneHotEncoder</text>
 
         <rect x="320" y="190" width="354" height="33" rx="6" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
-        <text x="331" y="210" fill="#f8fafc" font-size="11.2" font-weight="700">c. Logistic Regression (balanced) -&gt; Skor &amp; Th F2 0,574</text>
+        <text x="331" y="210" fill="#f8fafc" font-size="11.2" font-weight="700">c. Logistic Regression (balanced) -&gt; Skor &amp; Th F2 0,651</text>
 
         <!-- Branched Arrows 2 -> 3A & 3B -->
         <line x1="704" y1="137" x2="738" y2="137" stroke="#60a5fa" stroke-width="2.2"/>
@@ -1195,7 +1195,7 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         <rect x="290" y="299" width="808" height="78" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
         <rect x="290" y="299" width="808" height="5" rx="2.5" fill="#10b981"/>
         <text x="308" y="323" fill="#34d399" font-size="11.5" font-weight="700" letter-spacing="0.5">4. PEMANTAUAN &amp; PEMBARUAN MODEL BERKALA (FEEDBACK LOOP)</text>
-        <text x="308" y="345" fill="#f1f5f9" font-size="12.2">Pantau pergeseran data (data drift) &amp; metrik evaluasi (Recall 64% / ROC-AUC 0,813) terhadap retensi aktual</text>
+        <text x="308" y="345" fill="#f1f5f9" font-size="12.2">Pantau pergeseran data (data drift) &amp; metrik evaluasi (Recall 60% / ROC-AUC 0,827) terhadap retensi aktual</text>
         <text x="308" y="364" fill="#cbd5e1" font-size="11.5">Retraining berkala tiap 6 bulan dengan data terbaru lalu memperbarui artefak final_model.joblib</text>
 
         <!-- Feedback Loop Arrow 4 -> 2 -->
@@ -1210,12 +1210,12 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         [
             {
                 "Komponen": "1. Data HRIS (Core HR, Payroll, Survei)",
-                "Input / Output": "30 fitur aktif karyawan (gaji, lembur, jabatan, masa kerja, kepuasan)",
+                "Input / Output": "37 fitur aktif karyawan (gaji, lembur, jabatan, masa kerja, kepuasan)",
                 "Jadwal Eksekusi": "Sinkronisasi snapshot tiap akhir bulan",
             },
             {
                 "Komponen": "2. API / Model Service (final_model.joblib + hr_prep.py)",
-                "Input / Output": "Pipeline .joblib dipakai ulang: Drop 4 noise + 9 fitur baru -> Logistic Regression (Th 0,574)",
+                "Input / Output": "Pipeline .joblib dipakai ulang: Drop 7 noise + 9 fitur baru -> Logistic Regression (Th F2 0,651)",
                 "Jadwal Eksekusi": "Batch bulanan & real-time via FastAPI / Streamlit",
             },
             {
@@ -1301,7 +1301,7 @@ from sklearn.linear_model import LogisticRegression
 from hr_prep import build_pipeline
 
 final_pipeline = build_pipeline(
-    LogisticRegression(C=1, max_iter=3000, random_state=42),
+    LogisticRegression(C=0.3, max_iter=3000, random_state=42),
     imbalance="class_weight",
     scale=True,
 )
@@ -1309,7 +1309,7 @@ final_pipeline.fit(X_train, y_train)
 
 # 2. Simpan artefak final (format resmi Orang 3 & Orang 4)
 joblib.dump(
-    {"model": final_pipeline, "threshold": 0.5738, "name": "Logistic Regression (baseline)"},
+    {"model": final_pipeline, "threshold": 0.6505, "name": "Logistic Regression (baseline)"},
     "output_model/final_model.joblib",
 )
 """,
@@ -1320,8 +1320,8 @@ joblib.dump(
         st.markdown(
             """
             1. **Alur HRIS -> API/Model -> Dashboard HR & Notifikasi:** Data rutin dari Core HR, Payroll, dan survei dikirim ke layanan API/Model (FastAPI/Streamlit) untuk memperbarui daftar pantau dashboard HR serta memicu notifikasi Email/Slack.
-            2. **Pipeline `.joblib` Dipakai Ulang:** Modul `hr_prep.py` (buang 4 kolom noise, buat 9 fitur baru, `ColumnTransformer`) dan model final `Logistic Regression` berada di dalam satu `final_model.joblib` sehingga perlakuan data latih dan produksi identik tanpa *data leakage*.
-            3. **Threshold Optimal F2 (`57,4%` / `0,5738`):** Dikalibrasi dari prediksi *out-of-fold* Orang 3 untuk memprioritaskan **Recall (`64%`)** agar HR tidak melewatkan karyawan yang akan resign, dengan validasi resign aktual kelompok berisiko tinggi sebesar **`41,7%`** (Orang 4).
+            2. **Pipeline `.joblib` Dipakai Ulang:** Modul `hr_prep.py` (buang 7 kolom noise, buat 9 fitur baru, `ColumnTransformer`) dan model final `Logistic Regression` berada di dalam satu `final_model.joblib` sehingga perlakuan data latih dan produksi identik tanpa *data leakage*.
+            3. **Threshold Optimal F2 (`65,05%` / `0,6505`):** Dikalibrasi dari prediksi *out-of-fold* Orang 3 untuk memprioritaskan **Recall (`60%`)** agar HR tidak melewatkan karyawan yang akan resign, dengan validasi resign aktual kelompok berisiko tinggi sebesar **`41,7%`** (Orang 4).
             4. **Pemantauan & Pembaruan Model Berkala:** Hasil retensi aktual 3–6 bulan menjadi umpan balik untuk mendeteksi *data drift*, memantau **Recall** & **ROC-AUC**, dan melakukan *retraining* rutin tiap 6 bulan.
             5. **Diagram Mermaid Lengkap:** Tersedia siap salin di file `ARCHITECTURE.md` pada folder proyek.
             """

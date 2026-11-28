@@ -79,14 +79,11 @@ PRIMARY_UI_FEATURES = [
 
 SECONDARY_UI_FEATURES = [
     "BusinessTravel",
-    "DailyRate",
     "Education",
     "EducationField",
     "Gender",
-    "HourlyRate",
     "JobInvolvement",
     "JobLevel",
-    "MonthlyRate",
     "PercentSalaryHike",
     "PerformanceRating",
     "RelationshipSatisfaction",
@@ -99,21 +96,18 @@ SECONDARY_UI_FEATURES = [
 FEATURE_LABELS_ID = {
     "Age": "Usia Karyawan (Tahun)",
     "BusinessTravel": "Frekuensi Perjalanan Dinas",
-    "DailyRate": "Tarif Harian (USD)",
     "Department": "Departemen",
     "DistanceFromHome": "Jarak Rumah ke Kantor (km/mil)",
     "Education": "Tingkat Pendidikan (1=SMA s.d. 5=Doktor)",
     "EducationField": "Bidang Pendidikan",
     "EnvironmentSatisfaction": "Kepuasan Lingkungan Kerja (1-4)",
     "Gender": "Jenis Kelamin",
-    "HourlyRate": "Tarif Per Jam (USD)",
     "JobInvolvement": "Keterlibatan Kerja (1-4)",
     "JobLevel": "Level Jabatan (1-5)",
     "JobRole": "Jabatan / Posisi",
     "JobSatisfaction": "Kepuasan Kerja (1-4)",
     "MaritalStatus": "Status Pernikahan",
     "MonthlyIncome": "Gaji Bulanan (USD)",
-    "MonthlyRate": "Tarif Bulanan Internal (USD)",
     "NumCompaniesWorked": "Jumlah Perusahaan Sebelumnya",
     "OverTime": "Lembur (OverTime)",
     "PercentSalaryHike": "Persentase Kenaikan Gaji (%)",
@@ -273,7 +267,7 @@ def main() -> None:
     OUTPUT_MODEL_DIR.mkdir(parents=True, exist_ok=True)
     df_raw = pd.read_csv(DATA_PATH)
 
-    # Praproses awal: buang 4 kolom tidak relevan & ubah target ke biner
+    # Praproses awal: buang 7 kolom tidak relevan & ubah target ke biner
     df_clean = df_raw.drop(columns=DROP_COLS)
     X = df_clean.drop(columns=[TARGET_COL])
     y = (df_clean[TARGET_COL] == "Yes").astype(int).to_numpy()
@@ -550,10 +544,10 @@ def main() -> None:
             "EnvironmentSatisfaction": 2,
             "WorkLifeBalance": 2,
             "YearsAtCompany": 4,
-            "YearsSinceLastPromotion": 2,
+            "YearsSinceLastPromotion": 4,
             "NumCompaniesWorked": 2,
             "MaritalStatus": "Married",
-            "StockOptionLevel": 1,
+            "StockOptionLevel": 0,
             "BusinessTravel": "Travel_Rarely",
             "JobLevel": 2,
             "TotalWorkingYears": 7,

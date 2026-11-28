@@ -18,9 +18,9 @@ flowchart LR
 
     subgraph API["2. API / Model Service (FastAPI / Streamlit)"]
         subgraph PIPE["Reusable Pipeline (final_model.joblib + hr_prep.py)"]
-            B1["FeatureEngineer: Drop 4 noise & buat +9 fitur baru"]
+            B1["FeatureEngineer: Drop 7 noise & buat +9 fitur baru"]
             B2["ColumnTransformer: StandardScaler + OneHotEncoder"]
-            B3["Logistic Regression (class_weight=balanced, Th=0.574)"]
+            B3["Logistic Regression (class_weight=balanced, Th=0.651)"]
         end
         B4["Explainability (SHAP / Kontribusi Faktor Lokal)"]
     end
@@ -61,15 +61,15 @@ sequenceDiagram
     participant HR as HRBP & Manajer
 
     Note over HRIS,HR: Skenario A: Batch Scoring Bulanan (Otomatis)
-    HRIS->>API: Kirim snapshot 30 fitur karyawan aktif (akhir bulan)
+    HRIS->>API: Kirim snapshot 27 fitur karyawan aktif (akhir bulan)
     API->>API: Pipeline hr_prep.py (+9 fitur) + Scaling/Encoding + Logistic Regression
     API->>DASH: Perbarui daftar pantau skor probabilitas & top faktor pemicu
-    API->>NOTIF: Trigger alert untuk karyawan dengan Probabilitas >= 0.574 (Threshold F2)
+    API->>NOTIF: Trigger alert untuk karyawan dengan Probabilitas >= 0.651 (Threshold F2)
     NOTIF-->>HR: Kirim ringkasan karyawan prioritas intervensi dini
 
     Note over HRIS,HR: Skenario B: Simulasi On-Demand / What-If (Real-Time)
     HR->>DASH: Input 14 fitur utama karyawan baru / profil berisiko
-    DASH->>API: Panggil ulang pipeline .joblib (16 fitur lain otomatis median/modus)
+    DASH->>API: Panggil ulang pipeline .joblib (13 fitur lain otomatis median/modus)
     API-->>DASH: Skor risiko, 6 faktor penyebab lokal, rekomendasi & hasil What-If
     HR->>HRIS: Catat hasil intervensi untuk pemantauan & retraining tiap 6 bulan
 ```
@@ -84,14 +84,14 @@ flowchart TD
     IN2["Input Pelengkap / HRIS: 16 Fitur Lain (Otomatis Median/Modus)"]
     IN1 --> MERGE["Penggabungan 30 Fitur Standar IBM HR"]
     IN2 --> MERGE
-    MERGE --> FE["hr_prep.FeatureEngineer: Drop 4 kolom noise & hitung +9 fitur rekayasa"]
-    FE --> CT["ColumnTransformer: StandardScaler + OneHotEncoder (58 fitur encoded)"]
+    MERGE --> FE["hr_prep.FeatureEngineer: Drop 7 kolom noise & hitung +9 fitur rekayasa"]
+    FE --> CT["ColumnTransformer: StandardScaler + OneHotEncoder (55 fitur encoded)"]
     CT --> LR["Model Final Orang 3: Logistic Regression (C=1, class_weight=balanced)"]
     LR --> PROB["Probabilitas Resign: P(Attrition = Yes)"]
-    PROB --> THR{"Bandingkan dengan Threshold Optimal F2 (0.5738)"}
-    THR -->|">= 0.72"| HIGH["RISIKO TINGGI: Prioritas Intervensi Segera"]
-    THR -->|"0.574 - 0.719"| MED["WASPADA: Evaluasi Lembur & Stay Interview"]
-    THR -->|"< 0.574"| LOW["STABIL / AMAN: Pertahankan Engagement Rutin"]
+    PROB --> THR{"Bandingkan dengan Threshold Optimal F2 (0.6505)"}
+    THR -->|">= 0.80"| HIGH["RISIKO TINGGI: Prioritas Intervensi Segera"]
+    THR -->|"0.651 - 0.800"| MED["WASPADA: Evaluasi Lembur & Stay Interview"]
+    THR -->|"< 0.651"| LOW["STABIL / AMAN: Pertahankan Engagement Rutin"]
 ```
 
 ---
@@ -101,9 +101,9 @@ flowchart TD
 | Lapisan | Komponen | Input / Output & Tanggung Jawab Teknis | Jadwal Eksekusi |
 |---|---|---|---|
 | **1. Data HRIS** | Core HR, Payroll, Absensi, Survei | Menyediakan 30 fitur aktif karyawan (gaji, lembur, jabatan, masa kerja, jarak rumah, dan skor kepuasan). | Sinkronisasi snapshot tiap akhir bulan |
-| **2. API / Model Service** | FastAPI / Streamlit + `final_model.joblib` + `hr_prep.py` | **Pipeline `.joblib` dipakai ulang** tanpa menulis ulang praproses: membuang 4 kolom noise (`EmployeeCount`, `StandardHours`, `Over18`, `EmployeeNumber`), menghitung 9 fitur rekayasa (`TenureRatio`, `RoleTenureRatio`, `PromotionGap`, `AvgYearsPerCompany`, `IncomePerLevel`, `LogIncome`, `SatisfactionMean`, `OT_Level1`, `OT_Single`), encoding/scaling, dan inferensi `Logistic Regression` (Threshold Optimal F2 `0.5738`). | Batch bulanan & real-time on-demand |
+| **2. API / Model Service** | FastAPI / Streamlit + `final_model.joblib` + `hr_prep.py` | **Pipeline `.joblib` dipakai ulang** tanpa menulis ulang praproses: membuang 7 kolom noise (`EmployeeCount`, `StandardHours`, `Over18`, `EmployeeNumber`, `DailyRate`, `HourlyRate`, `MonthlyRate`), menghitung 9 fitur rekayasa (`TenureRatio`, `RoleTenureRatio`, `PromotionGap`, `AvgYearsPerCompany`, `IncomePerLevel`, `LogIncome`, `SatisfactionMean`, `OT_Level1`, `OT_Single`), encoding/scaling, dan inferensi `Logistic Regression` (Threshold Optimal F2 `0.6505`). | Batch bulanan & real-time on-demand |
 | **3. Dashboard HR & Notifikasi** | Streamlit (`app.py`) & Alert Email/Slack | Menampilkan daftar pantau prioritas, probabilitas resign, penjelasan faktor per individu, simulasi *What-If*, serta mengirim notifikasi otomatis ke HRBP/manajer saat skor `>= 57.4%`. | Tindak lanjut mingguan / real-time |
-| **4. Pemantauan & Pembaruan Model** | Monitoring Drift & Retraining Loop | Mencatat status retensi aktual karyawan 3–6 bulan setelah intervensi, memantau penurunan **Recall** (`0.64`) / **ROC-AUC** (`0.813`) serta *data drift*, lalu melatih ulang dan mengganti file `final_model.joblib`. | Audit triwulanan & retraining tiap 6 bulan |
+| **4. Pemantauan & Pembaruan Model** | Monitoring Drift & Retraining Loop | Mencatat status retensi aktual karyawan 3–6 bulan setelah intervensi, memantau penurunan **Recall** (`0.60`) / **ROC-AUC** (`0.83`) serta *data drift*, lalu melatih ulang dan mengganti file `final_model.joblib`. | Audit triwulanan & retraining tiap 6 bulan |
 
 ---
 
@@ -116,5 +116,5 @@ flowchart TD
 
 ### Slide 10 — Demo Aplikasi Prediksi & 3 Poin Kesimpulan
 1. **Faktor Utama Resign Teridentifikasi Jelas:** Pada dataset tidak seimbang (`16,1%` resign dari `1.470` karyawan), pemicu terkuat secara konsisten pada EDA, *Permutation Importance*, dan SHAP adalah **lembur berlebih**, **gaji rendah untuk levelnya (JobLevel 1)**, dan **masa adaptasi peran baru (0–2 tahun)**.
-2. **Model Final Andal sebagai Alat Prioritas HR:** **Logistic Regression** (`class_weight`, threshold F2 `0,574`) terpilih karena tidak *overfit* dan mudah dijelaskan, dengan **ROC-AUC `0,813`** dan **Recall `64%`** pada data uji; kelompok risiko tinggi terbukti memiliki tingkat resign aktual **`41,7%`** (2,6x rata-rata).
+2. **Model Final Andal sebagai Alat Prioritas HR:** **Logistic Regression** (`class_weight`, threshold F2 `0.651`) terpilih karena tidak *overfit* dan mudah dijelaskan, dengan **ROC-AUC `0,813`** dan **Recall `64%`** pada data uji; kelompok risiko tinggi terbukti memiliki tingkat resign aktual **`41,7%`** (2,6x rata-rata).
 3. **Intervensi Dini Berdampak Finansial Positif:** Paket prioritas **pengurangan lembur (ROI 3,65) + pembatasan dinas luar (ROI 3,38) + program keterlibatan (ROI 0,73)** diperkirakan menurunkan risiko kelompok rawan sekitar **`38%`** (sekitar `33` resign dicegah, ROI gabungan **`2,3`**), dengan implementasi awal via *pilot* 3–6 bulan dan tata kelola privasi data.
