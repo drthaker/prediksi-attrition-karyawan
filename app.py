@@ -491,9 +491,8 @@ def render_feature_widget(col: str, schema: dict[str, Any], use_short_label: boo
             format_func=lambda v: PERFORMANCE_LABELS.get(v, str(v)),
             key=key,
         )
-    if col in ("MonthlyIncome"):
-        step = 100 if col in ("MonthlyIncome", "MonthlyRate") else 5
-        return st.number_input(label, min_value=min_v, max_value=max_v, step=step, key=key)
+    if col == "MonthlyIncome":
+        return st.number_input(label, min_value=min_v, max_value=max_v, step=100, key=key)
 
     return st.slider(label, min_value=min_v, max_value=max_v, key=key)
 
@@ -570,7 +569,7 @@ def render_tab_prediction(
                     "Lembur & Kepuasan",
                     "Jabatan & Gaji",
                     "Profil & Karir",
-                    "16 Fitur Lainnya",
+                    "13 Fitur Lainnya",
                 ]
             )
 
@@ -1138,7 +1137,7 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         <text x="36" y="156" fill="#cbd5e1" font-size="12">- Absensi &amp; Jarak Rumah</text>
         <text x="36" y="178" fill="#cbd5e1" font-size="12">- Survei Kepuasan &amp; WLB</text>
         <rect x="34" y="198" width="190" height="26" rx="6" fill="#172554" stroke="#1d4ed8" stroke-width="1"/>
-        <text x="129" y="215" fill="#93c5fd" font-size="11.5" font-weight="700" text-anchor="middle">30 Fitur Aktif Karyawan</text>
+        <text x="129" y="215" fill="#93c5fd" font-size="11.5" font-weight="700" text-anchor="middle">27 Fitur Aktif Karyawan</text>
 
         <!-- Arrow 1 -> 2 -->
         <line x1="238" y1="137" x2="284" y2="137" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
@@ -1183,7 +1182,7 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         <rect x="780" y="142" width="318" height="5" rx="2.5" fill="#fb7185"/>
         <text x="796" y="166" fill="#fda4af" font-size="11" font-weight="700" letter-spacing="0.4">3B. NOTIFIKASI OTOMATIS (EMAIL / SLACK)</text>
         <text x="796" y="187" fill="#f1f5f9" font-size="12.2" font-weight="600">Alert dini ke HRBP &amp; Manajer langsung</text>
-        <text x="796" y="207" fill="#cbd5e1" font-size="11.2">Otomatis saat Probabilitas &gt;= 57,4% (Th F2)</text>
+        <text x="796" y="207" fill="#cbd5e1" font-size="11.2">Otomatis saat Probabilitas &gt;= 65,1% (Th F2)</text>
         <text x="796" y="226" fill="#94a3b8" font-size="11">Memicu 1-on-1 stay interview &amp; evaluasi lembur</text>
 
         <!-- Merged Output Flow 3A & 3B -> 4 -->
@@ -1210,7 +1209,7 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
         [
             {
                 "Komponen": "1. Data HRIS (Core HR, Payroll, Survei)",
-                "Input / Output": "37 fitur aktif karyawan (gaji, lembur, jabatan, masa kerja, kepuasan)",
+                "Input / Output": "27 fitur aktif karyawan (gaji, lembur, jabatan, masa kerja, kepuasan)",
                 "Jadwal Eksekusi": "Sinkronisasi snapshot tiap akhir bulan",
             },
             {
@@ -1220,7 +1219,7 @@ def render_tab_architecture(meta: dict[str, Any], active_model_key: str, thresho
             },
             {
                 "Komponen": "3. Dashboard HR & Notifikasi",
-                "Input / Output": "Daftar pantau risiko, faktor individu (SHAP), What-If & alert Email/Slack (>= 57,4%)",
+                "Input / Output": "Daftar pantau risiko, faktor individu (SHAP), What-If & alert Email/Slack (>= 65,1%)",
                 "Jadwal Eksekusi": "Real-time & tindak lanjut mingguan HRBP",
             },
             {
@@ -1321,7 +1320,7 @@ joblib.dump(
             """
             1. **Alur HRIS -> API/Model -> Dashboard HR & Notifikasi:** Data rutin dari Core HR, Payroll, dan survei dikirim ke layanan API/Model (FastAPI/Streamlit) untuk memperbarui daftar pantau dashboard HR serta memicu notifikasi Email/Slack.
             2. **Pipeline `.joblib` Dipakai Ulang:** Modul `hr_prep.py` (buang 7 kolom noise, buat 9 fitur baru, `ColumnTransformer`) dan model final `Logistic Regression` berada di dalam satu `final_model.joblib` sehingga perlakuan data latih dan produksi identik tanpa *data leakage*.
-            3. **Threshold Optimal F2 (`65,05%` / `0,6505`):** Dikalibrasi dari prediksi *out-of-fold* Orang 3 untuk memprioritaskan **Recall (`60%`)** agar HR tidak melewatkan karyawan yang akan resign, dengan validasi resign aktual kelompok berisiko tinggi sebesar **`41,7%`** (Orang 4).
+            3. **Threshold Optimal F2 (`65,05%` / `0,6505`):** Dikalibrasi dari prediksi *out-of-fold* Orang 3 untuk memprioritaskan **Recall (`60%`)** agar HR tidak melewatkan karyawan yang akan resign, dengan validasi resign aktual kelompok berisiko tinggi sebesar **`51,9%`** (Orang 4).
             4. **Pemantauan & Pembaruan Model Berkala:** Hasil retensi aktual 3–6 bulan menjadi umpan balik untuk mendeteksi *data drift*, memantau **Recall** & **ROC-AUC**, dan melakukan *retraining* rutin tiap 6 bulan.
             5. **Diagram Mermaid Lengkap:** Tersedia siap salin di file `ARCHITECTURE.md` pada folder proyek.
             """
@@ -1361,12 +1360,12 @@ def main() -> None:
     )
     if "hr_threshold" not in st.session_state:
         st.session_state["hr_threshold"] = round(
-            float(optimal_thresholds.get(meta["best_model"], 0.57)), 2
+            float(optimal_thresholds.get(meta["best_model"], 0.65)), 2
         )
 
     st.title("Sistem Prediksi Risiko Resign & Intervensi HR")
     st.caption(
-        "Dataset: IBM HR Analytics (1.470 karyawan, 30 fitur aktif + 9 fitur rekayasa Orang 2) | "
+        "Dataset: IBM HR Analytics (1.470 karyawan, 27 fitur aktif + 9 fitur rekayasa Orang 2) | "
         "Model Final Orang 3: Logistic Regression (baseline) | Deployment Orang 5"
     )
 
