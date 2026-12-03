@@ -628,9 +628,9 @@ def render_tab_prediction(
     prob = predict_attrition_prob(active_pipeline, df_input)
     tier_text, tier_color, tier_desc = classify_risk_tier(prob, threshold)
     comparison_text = (
-        f"Probabilitas {prob:.1%} ≥ Threshold {threshold:.0%} → Berisiko Resign"
+        f"Probabilitas {prob:.2%} ≥ Threshold {threshold:.0%} → Berisiko Resign"
         if prob >= threshold
-        else f"Probabilitas {prob:.1%} < Threshold {threshold:.0%} → Cenderung Bertahan"
+        else f"Probabilitas {prob:.2%} < Threshold {threshold:.0%} → Cenderung Bertahan"
     )
 
     with right_col:
@@ -643,7 +643,7 @@ def render_tab_prediction(
                         Model: {active_model_label} | Threshold HR: {threshold:.0%}
                     </div>
                     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
-                        <div style="font-size:40px; font-weight:800; line-height:1.1;">{prob:.1%}</div>
+                        <div style="font-size:40px; font-weight:800; line-height:1.1;">{prob:.2%}</div>
                         <div style="background:{tier_color}; padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px;">
                             {tier_text}
                         </div>
@@ -728,11 +728,11 @@ def render_tab_prediction(
             )
 
             m1, m2, m3 = st.columns(3)
-            m1.metric("Risiko Awal", f"{sim['before_prob']:.1%}")
+            m1.metric("Risiko Awal", f"{sim['before_prob']:.2%}")
             m2.metric(
                 "Setelah Intervensi",
-                f"{sim['after_prob']:.1%}",
-                delta=f"{sim['delta_pp']:+.1f}%",
+                f"{sim['after_prob']:.2%}",
+                delta=f"{sim['delta_pp']:+.2f}%",
                 delta_color="inverse",
             )
             m3.metric("Status Akhir", "Aman" if sim["after_prob"] < threshold else "Waspada")
